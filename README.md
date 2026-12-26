@@ -7,6 +7,7 @@
 
 **Zero-dependency Node.js 24 LTS + SQLite WAL + MCP 2025-11-25 + DPAPI Vault + Runtime Guardian for managing personal & office Windows 11 machines via OpenCode Desktop, Mobile, and Tailscale.**
 
+[![Live Interactive Demo](https://img.shields.io/badge/Live_Fleet_Demo-GitHub_Pages-8B5CF6?style=for-the-badge&logo=githubpages&logoColor=white)](https://hafizbasem.github.io/windows-agent-control-plane/)
 [![CI Tests](https://github.com/hafizbasem/windows-agent-control-plane/actions/workflows/ci.yml/badge.svg)](https://github.com/hafizbasem/windows-agent-control-plane/actions/workflows/ci.yml)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24_LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Zero Dependencies](https://img.shields.io/badge/npm_deps-0_(Zero)-22C55E?style=for-the-badge)](#)

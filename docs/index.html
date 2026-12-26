@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Windows Agent Control Plane v3.4 — Interactive Fleet &amp; Guardian Simulator</title>
+<style>
+  :root { --bg:#050811; --card:rgba(15,23,42,0.78); --border:rgba(148,163,184,0.2); --text:#f8fafc; --muted:#94a3b8; --purple:#a78bfa; --cyan:#38bdf8; --green:#34d399; --red:#fb7185; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 14% 12%,rgba(139,92,246,0.18),transparent 42%),radial-gradient(circle at 86% 84%,rgba(56,189,248,0.16),transparent 44%),var(--bg); color:var(--text); font-family:Inter,"Segoe UI",system-ui,sans-serif; min-height:100vh; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 60px; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-bottom:1px solid var(--border); padding-bottom:18px; }
+  .pill { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.45); color:#c4b5fd; font-family:ui-monospace,Consolas,monospace; font-size:11.5px; font-weight:700; }
+  h1 { margin:12px 0 6px; font-size:clamp(1.75rem,4vw,2.55rem); letter-spacing:-0.03em; }
+  .muted { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; margin-top:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; backdrop-filter:blur(12px); }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
+  .badge { font-family:ui-monospace,Consolas,monospace; font-size:11px; padding:3px 8px; border-radius:999px; }
+  .ok { background:rgba(52,211,153,0.16); color:var(--green); }
+  .blk { background:rgba(251,113,133,0.16); color:var(--red); }
+  .btn { background:#020617; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer; margin:4px 4px 0 0; }
+  .btn:hover { border-color:var(--cyan); }
+  .log { background:#020617; border:1px solid var(--border); border-radius:12px; padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:12px; max-height:230px; overflow-y:auto; color:#cbd5e1; line-height:1.6; }
+  .tool-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; margin-top:10px; }
+  .tool { background:#020617; border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:#7dd3fc; }
+  a.gh { color:#e0f2fe; text-decoration:none; border:1px solid var(--border); padding:8px 14px; border-radius:10px; font-size:13px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <span class="pill">NODE.JS 24 · SQLITE WAL · MCP 2025-11-25 · WINDOWS DPAPI</span>
+      <h1>Windows Agent Control Plane — Interactive Fleet &amp; Guardian Demo</h1>
+      <p class="muted">Inspect the zero-dependency multi-machine architecture, 13-tool MCP bridge, and live Runtime Guardian security interceptor.</p>
+    </div>
+    <a class="gh" href="https://github.com/hafizbasem/windows-agent-control-plane" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3><span>💻 WORKSTATION-01 (Personal)</span><span class="badge ok">ONLINE · 14ms</span></h3>
+      <div class="muted">Tailscale Serve HTTPS (:443 OpenCode · :8443 Control Plane)<br/>SQLite WAL: Healthy · DPAPI Vault: Locked · 119/119 Tests</div>
+    </div>
+    <div class="card">
+      <h3><span>🏢 OFFICE-NODE-02 (Work)</span><span class="badge ok">ONLINE · 29ms</span></h3>
+      <div class="muted">Hands-Off Desktop Lock: Ready · Guardian Plugin: Active<br/>Queue Depth: 0 · Hash-Chain Audit: Verified</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3><span>🛡️ Runtime Guardian Live Attack Simulator</span><span class="badge ok">ENFORCING</span></h3>
+    <p class="muted" style="margin-top:0;">Trigger simulated agent tool calls to verify how <code>ajan-guardian.mjs</code> blocks secret exfiltration and catastrophic commands before execution:</p>
+    <div style="margin-bottom:12px;">
+      <button class="btn" onclick="sim('secret')">🔴 Attempt Read DPAPI Secret</button>
+      <button class="btn" onclick="sim('disk')">🔴 Attempt Format / Wipe Disk</button>
+      <button class="btn" onclick="sim('leak')">🟡 Attempt Log Raw API Token</button>
+      <button class="btn" onclick="sim('safe')">🟢 Run Safe Health Probe (ajan_status)</button>
+    </div>
+    <div id="auditLog" class="log">[guardian.jsonl] Ready — Hash-chain verified · Waiting for simulated tool invocations...</div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3><span>🔌 13-Tool MCP 2025-11-25 Bridge Inspector</span><span class="badge ok">STDIO + STREAMABLE HTTP</span></h3>
+    <div class="tool-grid">
+      <div class="tool">ajan_status</div><div class="tool">ajan_fleet</div><div class="tool">ajan_ask</div>
+      <div class="tool">ajan_job_status</div><div class="tool">ajan_job_cancel</div><div class="tool">ajan_memory_save</div>
+      <div class="tool">ajan_memory_search</div><div class="tool">ajan_artifact_save</div><div class="tool">ajan_artifact_get</div>
+      <div class="tool">ajan_desktop_lock</div><div class="tool">ajan_skills_list</div><div class="tool">ajan_audit_tail</div>
+      <div class="tool">ajan_guardian_events</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sim(kind){
+  const log = document.getElementById('auditLog');
+  const ts = new Date().toISOString().slice(11,19);
+  const map = {
+    secret: `[${ts}] ⛔ BLOCKED (GUARDIAN_DPAPI_DENY): FileSystem.read("%LOCALAPPDATA%\\ajan\\secrets\\openrouter.dpapi") -> Access denied by policy`,
+    disk: `[${ts}] ⛔ BLOCKED (GUARDIAN_CATASTROPHIC_CMD): PowerShell("Format-Volume / diskpart clean") -> Halted even in max mode`,
+    leak: `[${ts}] 🟨 REDACTED (GUARDIAN_E6_SCRUB): Outbound payload contained provider key -> Masked to "[REDACTED]" before cloud transit`,
+    safe: `[${ts}] ✅ ALLOWED (MCP_2025_11_25): ajan_status -> { ok: true, sqlite: "wal", circuits: "closed", tests: "119/119" }`
+  };
+  log.textContent = map[kind] + '\n' + log.textContent;
+}
+</script>
+</body>
+</html>
