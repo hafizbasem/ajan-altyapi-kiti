@@ -2,14 +2,14 @@
 
 ## Supported Versions
 
-The latest commit on the main branch of **Ajan Altyapı Kiti** receives active security updates.
+The latest commit on the main branch of **Windows Agent Control Plane** receives active security updates.
 
 ## Reporting a Vulnerability
 
 Please **do not** disclose security vulnerabilities, exposed credentials, or privacy issues in public GitHub issues.
 
 Instead, report them privately via **GitHub Security Advisories**:
-- https://github.com/hafizbasem/ajan-altyapi-kiti/security/advisories/new
+- https://github.com/hafizbasem/windows-agent-control-plane/security/advisories/new
 
 Include:
 1. A concise description of the issue and potential impact.

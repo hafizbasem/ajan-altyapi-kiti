@@ -1,10 +1,10 @@
 <div align="center">
 
-# Ajan Altyapı Kiti v3.2 — Windows 11 Multi-Machine AI Agent Control Plane
+# Windows Agent Control Plane v3.2 (`windows-agent-control-plane`)
 
 **Zero-dependency Node.js 24 LTS + SQLite WAL + MCP 2025-11-25 + DPAPI Vault + Runtime Guardian for managing personal & office Windows 11 machines via OpenCode Desktop, Mobile, and Tailscale.**
 
-[![CI Tests](https://github.com/hafizbasem/ajan-altyapi-kiti/actions/workflows/ci.yml/badge.svg)](https://github.com/hafizbasem/ajan-altyapi-kiti/actions/workflows/ci.yml)
+[![CI Tests](https://github.com/hafizbasem/windows-agent-control-plane/actions/workflows/ci.yml/badge.svg)](https://github.com/hafizbasem/windows-agent-control-plane/actions/workflows/ci.yml)
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24_LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Zero Dependencies](https://img.shields.io/badge/npm_deps-0_(Zero)-22C55E?style=for-the-badge)](#)
 [![MCP 2025-11-25](https://img.shields.io/badge/MCP-2025--11--25-8B5CF6?style=for-the-badge)](#)
@@ -13,7 +13,7 @@
 </div>
 
 > **English Summary:** A zero-external-dependency Windows 11 remote AI agent infrastructure kit featuring a 
-ode:sqlite WAL control plane (jan-agentd), 13-tool MCP 2025-11-25 bridge (stdio & Streamable HTTP), Windows DPAPI secret vault, runtime Guardian plugin (blocks secret exfiltration & catastrophic commands), multi-machine fleet dashboard (/panel), and 119 automated tests. Full Turkish documentation follows below.
+ode:sqlite WAL control plane (jan-agentd), 13-tool MCP 2025-11-25 bridge (stdio & Streamable HTTP), Windows DPAPI secret vault, runtime Guardian plugin (blocks secret exfiltration & catastrophic commands), multi-machine fleet dashboard (/panel), and 119 automated tests. See [**English Quick Start (docs/QUICKSTART_EN.md)**](docs/QUICKSTART_EN.md) · Full Turkish documentation follows below.
 
 ---
 # AJAN ALTYAPI KITI v3.2 – Windows 11 Çoklu Makine (Kişisel + Ofis) Uzaktan Ajan Altyapısı

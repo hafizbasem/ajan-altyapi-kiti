@@ -1,6 +1,6 @@
-# Contributing to Ajan Altyapı Kiti
+# Contributing to Windows Agent Control Plane
 
-Thank you for your interest in improving **Ajan Altyapı Kiti**! Contributions, bug reports, documentation enhancements, and pull requests are welcome.
+Thank you for your interest in improving **Windows Agent Control Plane**! Contributions, bug reports, documentation enhancements, and pull requests are welcome.
 
 ## How to Contribute
 
