@@ -1,0 +1,53 @@
+{
+  "profile": "work",
+  "machine": {
+    "label": "OFIS",
+    "role": "work",
+    "displayName": "Ofis Bilgisayari (Kayit Bekliyor)",
+    "hostname": "",
+    "formFactor": "unknown",
+    "isBase": false
+  },
+  "opencode": {
+    "permissionMode": "max"
+  },
+  "whatsapp": {
+    "enabled": true,
+    "mode": "auto"
+  },
+  "fleet": {
+    "peers": [
+      {
+        "id": "personal",
+        "label": "MY-PERSONAL-PC",
+        "role": "personal",
+        "opencodeUrl": "https://my-pc.tailnet.ts.net",
+        "controlPlaneUrl": "https://my-pc.tailnet.ts.net:8443",
+        "notes": "Otomatik eslenen filo esi (MY-PERSONAL-PC)"
+      }
+    ]
+  },
+  "controlPlane": {
+    "attachToService": true,
+    "stateBackend": "auto",
+    "schedules": [
+      {
+        "id": "sabah-ozeti",
+        "at": "08:30",
+        "tz": "Europe/Istanbul",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "agent": "operator",
+        "prompt": "WhatsApp Web'deki okunmamış önemli mesajları özetle; kısa bir günlük özet çıkar ve WhatsApp'ta 'Kendine Mesaj' sohbetine gönder."
+      }
+    ]
+  },
+  "paths": {
+    "reportDir": "C:\\Users\\Public\\Documents\\OFIS-Raporlari"
+  }
+}
