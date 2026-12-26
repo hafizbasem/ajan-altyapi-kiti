@@ -1,5 +1,8 @@
 <div align="center">
 
+<img src="docs/assets/hero.svg" alt="Windows Agent Control Plane v3.3" width="100%" />
+
+
 # Windows Agent Control Plane v3.2 (`windows-agent-control-plane`)
 
 **Zero-dependency Node.js 24 LTS + SQLite WAL + MCP 2025-11-25 + DPAPI Vault + Runtime Guardian for managing personal & office Windows 11 machines via OpenCode Desktop, Mobile, and Tailscale.**
