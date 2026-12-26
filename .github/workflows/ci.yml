@@ -21,12 +21,12 @@ jobs:
         with:
           node-version: 24
       - name: Run full Node test suite
-        shell: pwsh
+        shell: powershell
         run: |
           $tests = Get-ChildItem -Path "src\test" -Filter "*.test.mjs" | Select-Object -ExpandProperty FullName
           node --test $tests
       - name: Verify PowerShell script syntax
-        shell: pwsh
+        shell: powershell
         run: |
           $files = Get-ChildItem -Path "." -Recurse -Filter "*.ps1"
           foreach ($f in $files) {
